@@ -4,39 +4,39 @@
       <el-col class="content-wrapper" :span="21">
         <input type="hidden" :value="formData" :name="inputName" />
         <draggable
-          :class="draggableClass"
-          handle=".handle"
-          :key="uniqueKey"
-          v-model="result"
-          :group="{ name: 'block', pull: 'clone' }"
-          @start="startDrag"
-          @end="endDrag"
-          @add="onAdd"
+            :class="draggableClass"
+            handle=".handle"
+            :key="uniqueKey"
+            v-model="result"
+            :group="{ name: 'block', pull: 'clone' }"
+            @start="startDrag"
+            @end="endDrag"
+            @add="onAdd"
         >
           <vcomponent
-            :key="i"
-            v-for="(block, i) in result"
-            :block="block"
-            :config="config(block)"
-            @handle-action="
+              :key="i"
+              v-for="(block, i) in result"
+              :block="block"
+              :config="config(block)"
+              @handle-action="
               (action) => {
                 handleBlockCommand(action, i);
               }
             "
-            @on-delete="() => deleteBlock(i)"
-            @on-move="(d) => move(i, d)"
+              @on-delete="() => deleteBlock(i)"
+              @on-move="(d) => move(i, d)"
           >
           </vcomponent>
         </draggable>
       </el-col>
 
       <el-col class="add-block-wrapper" :span="3">
-        <div v-if="patternsEnabled">
+        <div v-if="patternsEnabled" class="add-block-container">
           <div
-            slot="reference"
-            class="add-block-btn handle"
-            v-if="showPatterns"
-            @click="
+              slot="reference"
+              class="add-block-btn handle"
+              v-if="showPatterns"
+              @click="
               () => {
                 drawer = !drawer;
               }
@@ -45,52 +45,52 @@
             <span class="add-block-text"><b>Шаблоны</b></span>
           </div>
           <rootPatternList
-            :key="9999"
-            :patterns="rootPatterns"
-            :showPreview="false"
-            :disableDraggable="true"
-            @onStartDrag="(event) => onStartDragRootComponent(event)"
-            @onClick="(pattern) => onRootComponentClick(pattern)"
+              :key="9999"
+              :patterns="rootPatterns"
+              :showPreview="false"
+              :disableDraggable="true"
+              @onStartDrag="(event) => onStartDragRootComponent(event)"
+              @onClick="(pattern) => onRootComponentClick(pattern)"
           ></rootPatternList>
         </div>
         <draggable
-          :class="draggableClass"
-          @start="onStartDrag"
-          handle=".handle"
-          :group="{ name: 'block', pull: 'clone' }"
-          :forceFallback="true"
+            :class="draggableClass"
+            @start="onStartDrag"
+            handle=".handle"
+            :group="{ name: 'block', pull: 'clone' }"
+            :forceFallback="true"
         >
           <div v-for="block in availableBlock">
             <el-popover
-              v-if="block.about"
-              :open-delay="1000"
-              placement="right"
-              width="400"
-              trigger="hover"
+                v-if="block.about"
+                :open-delay="1000"
+                placement="right"
+                width="400"
+                trigger="hover"
             >
               <el-image
-                style="width: 400px; height: 400px"
-                :src="block.about.img"
-                fit="fill"
+                  style="width: 400px; height: 400px"
+                  :src="block.about.img"
+                  fit="fill"
               ></el-image>
               <div slot="reference" class="add-block-btn" @click="addBlock(block)">
                 <span class="add-block-text">{{ block.label }}</span>
               </div>
             </el-popover>
             <div
-              v-else
-              slot="reference"
-              class="add-block-btn handle"
-              @click="addBlock(block)"
+                v-else
+                slot="reference"
+                class="add-block-btn handle"
+                @click="addBlock(block)"
             >
               <span class="add-block-text">{{ block.label }}</span>
             </div>
           </div>
         </draggable>
         <patterns
-          v-if="patternsEnabled"
-          :opened="drawer"
-          @on-close="
+            v-if="patternsEnabled"
+            :opened="drawer"
+            @on-close="
             () => {
               drawer = false;
             }
@@ -99,9 +99,9 @@
       </el-col>
     </el-row>
     <el-dialog
-      v-loading="preset.loading"
-      title="Выбор пресета"
-      :visible.sync="preset.openDialog"
+        v-loading="preset.loading"
+        title="Выбор пресета"
+        :visible.sync="preset.openDialog"
     >
       <el-table @row-click="presetSelect" :data="preset.presetList">
         <el-table-column property="title" label="Заголовок"></el-table-column>
@@ -168,12 +168,12 @@ export default {
       let block = this.result[i].type;
       this.preset.loading = true;
       axios
-        .get("/local/modules/gtd.vueeditor/service/preset.php?action=list&block=" + block)
-        .then((res) => {
-          this.preset.presetList = res.data.result;
-          this.preset.openDialog = true;
-          this.preset.loading = false;
-        });
+          .get("/local/modules/gtd.vueeditor/service/preset.php?action=list&block=" + block)
+          .then((res) => {
+            this.preset.presetList = res.data.result;
+            this.preset.openDialog = true;
+            this.preset.loading = false;
+          });
     },
     presetSelect(r, c, e) {
       this.result[this.preset.currentIndex].data = r.data;
@@ -190,17 +190,17 @@ export default {
         inputErrorMessage: "не верное название",
       }).then(({ value }) => {
         axios
-          .post("/local/modules/gtd.vueeditor/service/preset.php?action=save", {
-            title: value,
-            block: this.result[i].type,
-            data: this.result[i].data,
-          })
-          .then((res) => {
-            this.$message({
-              type: "success",
-              message: "Пресет записан:" + value,
+            .post("/local/modules/gtd.vueeditor/service/preset.php?action=save", {
+              title: value,
+              block: this.result[i].type,
+              data: this.result[i].data,
+            })
+            .then((res) => {
+              this.$message({
+                type: "success",
+                message: "Пресет записан:" + value,
+              });
             });
-          });
       });
     },
     deleteBlock(i) {
@@ -291,7 +291,7 @@ export default {
     },
     onStartDragRootComponent(event) {
       const pattern = this.rootPatterns.find(
-        (pattern) => pattern.id == event.item.getAttribute("pattern")
+          (pattern) => pattern.id == event.item.getAttribute("pattern")
       );
       store.setDraggable(pattern, "pattern", pattern);
     },
@@ -331,7 +331,7 @@ export default {
     },
     rootPatterns() {
       const rootPatterns = this.$root.$data.patterns.find(
-        (group) => group.code === "root"
+          (group) => group.code === "root"
       );
       return rootPatterns ? rootPatterns["components"] : [];
     },
@@ -360,6 +360,13 @@ export default {
 };
 </script>
 <style>
+.el-card,
+.el-card__body,
+.el-row,
+.el-col {
+  overflow: visible !important;
+}
+
 .block-actions {
   display: flex;
   justify-content: flex-end;
@@ -403,12 +410,16 @@ export default {
 .add-block-wrapper {
   padding-left: 20px;
   padding-right: 0;
+  position: relative;
 }
 
 .content-wrapper {
+  flex: 1;
   min-height: 200px;
   border-right: 1px solid #f3f3f3;
   padding-right: 36px;
+  display: flex;
+  flex-direction: column;
 }
 
 .adm-workarea textarea.el-textarea__inner {
@@ -452,6 +463,8 @@ adm-workarea .el-input--mini input.el-input__inner {
 
 .main-row {
   width: 100%;
+  display: flex;
+  align-items: stretch !important;
 }
 
 .add-block-btn {
@@ -513,7 +526,9 @@ adm-workarea .el-input--mini input.el-input__inner {
   left: 10px;
 }
 
-.el-card .el-card__body .content-wrapper > div {
-  min-height: 200px;
+.add-block-container {
+  position: sticky;
+  top: 56px;
+  z-index: 10;
 }
 </style>
